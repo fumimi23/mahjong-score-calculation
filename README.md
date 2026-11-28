@@ -25,7 +25,7 @@ React + TypeScript + Vite + Tailwind CSS で実装しています。
 
 ## 開発
 
-前提: Node.js（`.node-version` 参照）、Corepack 経由の Yarn、Python 3（`scripts/check.sh`・`scripts/next-issue.py`）、gh（`scripts/next-issue.py`・`scripts/release.sh`）。
+前提: Node.js（`.node-version` 参照）、Corepack 経由の Yarn。
 
 ```sh
 corepack enable
@@ -39,7 +39,7 @@ sh scripts/fmt.sh    # 整形の適用（ESLint --fix）
 ```
 
 - **リンター / フォーマッター**: ESLint（整形ルールは @stylistic）。検査は `yarn lint`、整形の適用は `sh scripts/fmt.sh`。
-- **CI**: `scripts/check.sh` が単一の入口（ESLint → `tsc -b` → Vitest → `scripts/next-issue.py` のテスト）。push 前フックと、GitHub Actions の `ci.yml`（全ブランチの push）・`deploy.yml`（公開前）が同じものを実行する。
+- **CI**: `scripts/check.sh` が単一の入口（ESLint → `tsc -b` → Vitest）。push 前フックと、GitHub Actions の `ci.yml`（全ブランチの push）・`deploy.yml`（公開前）が同じものを実行する。
 - **デプロイ**: `main` への push で GitHub Pages に自動公開（`.github/workflows/deploy.yml`）。
 
 ## ローカル CI
@@ -63,10 +63,9 @@ git config core.hooksPath .githooks
 
 ## issue 運用
 
-- 1 issue = 1 セッション。着手する issue は `python3 scripts/next-issue.py` で選ぶ（選択規則はこのスクリプトが正本）。
 - issue には優先度ラベル `P0` / `P1` / `P2` を必ず 1 つ付ける。着手中は `in-progress` ラベル + アサイン。
 - 依存は issue 本文に `Blocked by #N` 行で書く。
-- リリース単位はマイルストーン（名前 = タグ名、`v1.0.0` 形式）。open の issue と PR が 0 件（かつ closed の issue が 1 件以上）になったら `sh scripts/release.sh <タグ>` で Release を切る。
+- リリース単位はマイルストーン（名前 = タグ名、`v1.0.0` 形式）。
 
 ## ディレクトリ構成
 
@@ -80,7 +79,7 @@ src/
   lib/           UI 用の牌ヘルパー
   App.tsx        計算画面
 tests/           spec / unit / invariants の 3 層
-scripts/         check.sh（CI の入口）・fmt.sh・next-issue.py・release.sh
+scripts/         check.sh（CI の入口）・fmt.sh
 ```
 
 ## ライセンス
